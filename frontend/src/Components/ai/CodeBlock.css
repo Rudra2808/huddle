@@ -1,0 +1,68 @@
+.code-block-container {
+  position: relative;
+  margin-bottom: 1rem;
+  border-radius: 0.5rem;
+  background-color: #1e1e1e;
+  color: #d4d4d4;
+}
+
+.code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background-color: #333;
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+}
+
+.code-language {
+  font-family: monospace;
+  font-size: 0.9rem;
+}
+
+.copy-button {
+  background: #555;
+  color: #fff;
+  border: none;
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.3rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.copy-button:hover {
+  background: #666;
+}
+
+.pre-style {
+  margin: 0;
+  padding: 1rem 1rem 1rem 2rem;
+  border-radius: 0 0 0.5rem 0.5rem;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Override some syntax highlighter styles */
+.code-block-container pre {
+  margin: 0 !important;
+  overflow-x: auto !important;
+}
+
+@media (max-width: 768px) {
+  .code-header {
+    padding: 0.4rem 0.75rem;
+  }
+  
+  .code-language {
+    font-size: 0.7rem;
+  }
+  
+  .copy-button {
+    padding: 0.2rem 0.4rem;
+    font-size: 0.7rem;
+  }
+} 

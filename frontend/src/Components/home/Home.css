@@ -1,0 +1,3553 @@
+/* 
+  ============================================
+  HOME PAGE STYLESHEET (Home.css)
+  ============================================
+  This stylesheet is organized with a "desktop-first" approach.
+  - BASE STYLES: These are the default styles, applying to all screen sizes unless overridden. They define the desktop layout.
+  - MEDIA QUERIES: These are at the bottom of the file. They contain overrides for smaller screens (tablets and mobile phones), adapting the layout to be vertical and responsive.
+*/
+
+/* FORCE CSS RELOAD - Updated at 2024-12-28 18:45:00 */
+/* Home.css */
+
+/* This forces diplay: flex on the body */
+/* body {
+  outline: 1px solid blue !important;
+} */
+
+
+/*
+Classic CSS diagnostic trick to draw a thin outline 
+around every single element on the page. 
+
+This will give us an "X-ray" of the UI, 
+showing the precise boundaries of every box 
+the browser is rendering.
+*/
+/* * {
+  outline: 1px solid red !important;
+} */
+
+
+html {
+  background-color: #3B5998 !important;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0 !important;
+  background-color: #00B488 !important;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.page-container {
+    width: 100%; /* Full width */
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: #00B488 !important;
+    background: #00B488 !important;
+}
+
+.content-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+    box-sizing: border-box;
+}
+
+.main-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: #3B5998 !important;
+    color: #FFFFF0;
+    padding: 0.8rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.nav-brand {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #FFFFF0;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+
+.nav-links-desktop {
+    display: none;
+}
+
+@media (min-width: 769px) {
+    .nav-links-desktop {
+        display: flex;
+        gap: 1.5rem;
+        align-items: center;
+    }
+}
+
+.nav-link {
+    color: #FFFFF0 !important;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-link:hover {
+    color: #D1D8E0 !important;
+}
+
+.logout-btn {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #FFFFF0 !important;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.logout-btn:hover {
+    background-color: #3B5998 !important; /* Purple hover background */
+    color: #FFFFF0 !important; /* Keep white text on purple background */
+    border-color: #2E4578 !important; /* Darker purple border on hover */
+}
+
+/* Secondary Navigation with active tab indicator - exact match to reference */
+.secondary-nav {
+    background-color: #FFFFF0 !important;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Override for desktop - left align on larger screens */
+@media (min-width: 769px) {
+    .secondary-nav {
+        justify-content: flex-start;
+    }
+}
+
+.secondary-nav .nav-links {
+    display: flex;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    justify-content: center;
+}
+
+.secondary-nav .nav-link {
+    color: #555;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s;
+    padding: 1rem 1.2rem;
+    position: relative;
+    text-align: center;
+}
+
+.secondary-nav .nav-link:hover {
+    color: #2E4578 !important;
+}
+
+/* Active tab indicator - exact match to reference */
+.secondary-nav .nav-links .active {
+    font-weight: bold;
+    color: #3B5998;
+    position: relative;
+}
+
+.secondary-nav .nav-links .active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background-color: #3B5998;
+}
+
+/* Main navigation active state */
+.main-nav .nav-link.active {
+    position: relative;
+    font-weight: 600;
+}
+
+.main-nav .nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: #FFFFF0;
+}
+
+/* Main content wrapper */
+.main-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Grid layout for sections */
+.sections-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    width: 100%;
+    margin: 1.5rem auto;
+}
+
+/* Category section styles */
+.full-width-section {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section {
+    background-color: #FFFFF0 !important;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 200px;
+    overflow: hidden;
+}
+
+.subcategories-section {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    margin-top: -0.5rem;
+}
+
+/* Main section title styling - center all section titles */
+.section-title {
+  color: #3B5998;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 0.3rem 0 0.5rem 0;
+}
+
+.category-buttons, .subcategory-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+}
+
+.category-button, .subcategory-button {
+    background-color: #f0f0f0;
+    border: none;
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.category-button:hover, .subcategory-button:hover {
+    background-color: #e0e0e0;
+}
+
+.category-button.selected {
+    background-color: #294C60;
+    color: #FFFFF0;
+}
+
+.subcategory-button {
+    background-color: #f5f5f5;
+    border: 1px solid #e0e0e0;
+    font-size: 0.85rem;
+    padding: 0.35rem 0.8rem;
+}
+
+.subcategory-button.selected {
+    background-color: #ADB6C4;
+    color: #FFFFF0;
+    border-color: #ADB6C4;
+}
+
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    width: 100%;
+    flex-grow: 1;
+    overflow-y: auto;
+    max-height: 600px; /* Limit maximum height for consistent looks */
+}
+
+/* Style for event cards */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.event-card {
+    background-color: #FFFFF0;
+    border-radius: 10px;
+    padding: 1.2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eaeaea;
+    transition: all 0.2s ease-in-out;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 180px;
+    margin-bottom: 1rem;
+}
+
+.event-card .event-image-container {
+    width: 100%;
+    height: 140px;
+    overflow: hidden;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    position: relative;
+    background-color: #f8f9fa;
+}
+
+.event-card .event-image-container .friends-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background-color: #55917F;
+    color: #FFFFF0;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    z-index: 2;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.event-card .event-image-container .past-event-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background-color: #666;
+    color: #FFFFF0;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    z-index: 2;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* When both badges are present on image, adjust past event badge position */
+.event-card .event-image-container .friends-badge ~ .past-event-badge {
+    top: 40px;
+}
+
+.event-card .event-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+    transition: transform 0.2s ease-in-out;
+}
+
+.event-card:hover .event-image {
+    transform: scale(1.05);
+}
+
+.event-card h3 {
+    margin-top: 0;
+    font-size: 1.1rem;
+    color: #3B5998;
+}
+
+.event-card .event-date {
+    font-size: 0.9rem;
+    color: #3B5998;
+    margin-bottom: 0.5rem;
+}
+
+.event-card .event-description {
+    font-size: 0.9rem;
+    color: #3B5998;
+    flex-grow: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.footer {
+    background-color: #3B5998 !important;
+    color: #FFFFF0 !important;
+    text-align: center;
+    padding: 1rem;
+    margin-top: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Increase font size for footer text */
+.footer p {
+    font-size: 1.1rem; /* Adjust size as needed */
+    margin: 0; /* Reset default paragraph margin if needed */
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2rem;
+    color: #666;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    min-width: 260px;
+    width: 100%;
+    min-height: 160px;
+}
+
+.loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.loading-spinner {
+    border: 4px solid rgba(0, 0, 0, 0.1);
+    border-left-color: #3B5998;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+}
+
+/* USER PREFERENCES TOGGLE */
+.preferences-container {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    margin: 0.75rem auto;
+    width: 100%;
+    max-width: 600px;
+}
+
+.preferences-toggle {
+  background-color: #FFFFF0;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 280px; /* Set fixed width for consistent sizing */
+  min-width: 280px; /* Ensure minimum width */
+}
+  
+.past-events-toggle {
+  width: fit-content; /* Make the container only as wide as its content */
+  margin: 0; /* Remove auto centering since parent handles it */
+}
+
+/* Category preferences toggle styling when inside preferences-container */
+.preferences-container .category-preferences-toggle {
+  background-color: #FFFFF0;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  margin: 0; /* Remove auto centering since parent handles it */
+  width: 280px; /* Changed from fit-content to match other toggles */
+  min-width: 280px; /* Changed from auto to match other toggles */
+  max-width: 280px; /* Changed from none to match other toggles */
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: center;
+}
+
+.toggle-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    margin: 0;
+}
+
+/* New centered checkbox container for individual checkboxes */
+.centered-checkbox-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0rem auto;
+    width: 100%;
+    max-width: 600px;
+}
+
+.centered-checkbox-container .preferences-toggle {
+    background-color: #FFFFF0;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 280px;
+    min-width: 280px;
+}
+
+.toggle-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+  
+.toggle-text {
+    color: #294C60;
+    font-size: 0.95rem;
+    line-height: 1.2;
+}
+
+@media (min-width: 768px) {
+    .preferences-container {
+        flex-direction: row;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .preferences-toggle {
+        width: 280px; /* Consistent width on all screen sizes */
+        min-width: 280px;
+    }
+}
+
+/* Mobile responsive adjustments for preferences */
+@media (max-width: 767px) {
+    .preferences-container {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .preferences-toggle {
+        width: 280px; /* Keep consistent width on mobile */
+        min-width: 280px;
+        max-width: 280px;
+    }
+    
+    .centered-checkbox-container .preferences-toggle {
+        width: 280px; /* Keep consistent width on mobile */
+        min-width: 280px;
+        max-width: 280px;
+    }
+}
+
+/* Friends events styling */
+.friends-attending {
+    position: relative;
+    border-left: 4px solid #55917F !important;
+    box-shadow: 0 4px 12px rgba(85, 145, 127, 0.2) !important;
+}
+  
+.friends-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background-color: #55917F;
+    color: #FFFFF0;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Style for the friends events section */
+.sections-grid section:nth-of-type(1) {
+    background-color: #F5F9F8;
+    border: 1px solid #D6E9E5;
+}
+  
+.sections-grid section:nth-of-type(1) .section-title {
+    color: #55917F;
+}
+  
+.friends-attending:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(85, 145, 127, 0.3) !important;
+}
+
+/* Search location styling */
+.location-search-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0.75rem auto 0.75rem auto;
+    padding: 0 1rem;
+    box-sizing: border-box;
+}
+
+.search-form-wrapper {
+    background-color: #FFFFF0;
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border: 2px solid #e0e0e0;
+}
+
+.search-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    position: relative;
+    gap: 12px; /* Slightly smaller gap for mobile but still consistent */
+}
+
+.search-row:last-child {
+    margin-bottom: 0;
+    justify-content: center;
+}
+
+/* Maintain icon sizing on mobile */
+.search-icon,
+.location-pin-icon,
+.calendar-icon {
+    color: #3B5998;
+    flex-shrink: 0;
+    width: 22px; /* Slightly smaller on mobile but still prominent */
+    height: 22px;
+    min-width: 22px;
+}
+
+.search-categories-input,
+.location-search-input,
+.dates-input {
+    flex: 1;
+    width: 100%;
+    height: 50px;
+    font-size: 1.2rem;
+    max-width: none; /* Ensure inputs can expand fully */
+    margin-left: 0; /* Remove any left margin */
+    padding: 0 15px; /* Add padding for mobile */
+    border: 2px solid #D3D3D3; /* Add gray border outline */
+    background-color: #F5F5DC; /* Maintain tan background */
+    color: #333;
+    outline: none;
+    border-radius: 8px; /* Add border radius */
+}
+
+/* Specific styling for dates input to make it shorter */
+.dates-input {
+    flex: 0 0 60% !important; /* Fixed width at 60% instead of flex: 1 */
+    width: 60% !important;
+    max-width: 400px !important; /* Maximum width cap */
+}
+
+/* Extra specific selector to ensure dates input width override */
+.search-form-wrapper .search-row .dates-input,
+.location-search-container .search-form-wrapper .search-row .dates-input {
+    flex: 0 0 60% !important;
+    width: 60% !important;
+    max-width: 400px !important;
+}
+
+.search-categories-input:focus,
+.location-search-input:focus,
+.dates-input:focus {
+    outline: none;
+    background-color: #F5F5DC; /* Keep the same dark tan background color when focused */
+    border: 2px solid #3B5998; /* Change border color to blue when focused */
+    border-radius: 8px;
+}
+
+.search-categories-input::placeholder,
+.location-search-input::placeholder,
+.dates-input::placeholder {
+    color: #999;
+    font-size: 1.1rem;
+}
+
+.search-categories-input,
+.location-search-input,
+.dates-input {
+    margin-left: 0;
+}
+
+.see-map-button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    color: #3B5998;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+    outline: none !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+    flex-shrink: 0;
+    width: 95px !important; /* Fixed width to accommodate both "See Map" and "Close Map" */
+    min-width: 95px !important; /* Ensure minimum width */
+    white-space: nowrap; /* Prevent text wrapping */
+    justify-content: flex-start; /* Align content to the left within the fixed width */
+}
+
+.see-map-button:hover {
+    color: #2E4578;
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+.see-map-button:focus {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+.see-map-button:active {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+.see-map-text {
+    font-weight: 500;
+}
+
+.see-map-arrow {
+    flex-shrink: 0;
+}
+
+/* Map section styles */
+.map-section {
+    width: 100%;
+    margin-top: -7px !important; /* Negative margin to offset the location row's bottom margin */
+    animation: slideDown 0.3s ease-out;
+}
+
+.map-title {
+    color: #3B5998 !important;
+    font-size: 1.3rem !important;
+    font-weight: 700;
+    text-align: left !important; /* Left alignment to be above top left corner of map */
+    margin-bottom: 1.5rem; /* Desktop margin */
+    margin-top: 0;
+    letter-spacing: -0.02em;
+    display: block !important; /* Override flex display */
+    justify-content: flex-start !important; /* Override center justification */
+}
+
+/* Mobile-specific map title styling to ensure consistency */
+@media (max-width: 768px) {
+    .map-title {
+        font-size: 1.1rem !important;
+        margin-bottom: 1rem; /* Slightly smaller margin on mobile */
+    }
+}
+
+.map-container {
+    height: 250px; /* Smaller height on mobile */
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid #E2E8F0;
+    background-color: #f8f9fa;
+}
+
+.geocoding-indicator {
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    text-align: center;
+    background-color: #f0f7ff;
+    border: 1px solid #90c0ff;
+    color: #333;
+    box-shadow: 0 2px 4px rgba(144, 192, 255, 0.2);
+}
+
+.location-found-indicator {
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    text-align: center;
+    background-color: #E4FFE4;
+    border: 1px solid #00B488;
+    color: #007700;
+    box-shadow: 0 2px 4px rgba(0, 180, 136, 0.2);
+    font-weight: 500;
+}
+
+.geocoding-indicator {
+    font-size: 0.8rem;
+    padding: 0.4rem;
+}
+
+.location-found-indicator {
+    font-size: 0.8rem;
+    padding: 0.4rem;
+}
+
+/* Animation for map dropdown */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Location row specific styling */
+.location-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px; /* Match the gap of other search rows */
+    margin-bottom: 0.75rem;
+}
+
+/* Remove bottom margin from location row when map is shown */
+.location-row:has(+ .map-section) {
+    margin-bottom: 0 !important;
+}
+
+/* Location input container styling */
+.location-input-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    width: 100%;
+}
+
+.location-input-container .location-search-input {
+    flex: 1;
+    padding-right: 35px; /* Add padding to make room for the button */
+    border-radius: 8px;
+}
+
+/* Current location button styling */
+.current-location-button {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    color: #3B5998;
+    border: none;
+    padding: 0;
+    margin: 0;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    z-index: 10;
+}
+
+.current-location-button:hover {
+    color: #2E4578;
+    background: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.current-location-button:active {
+    color: #2E4578;
+    background: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.current-location-button:focus {
+    color: #2E4578;
+    background: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.current-location-button:disabled {
+    color: #ccc;
+    cursor: not-allowed;
+    background: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.current-location-button svg {
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+}
+
+.search-button {
+    width: auto;
+    min-width: 200px;
+    height: 50px;
+    background-color: #3B5998 !important;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0 2rem;
+}
+
+.search-button:hover {
+    background-color: #2E4578 !important;
+}
+
+.search-button:disabled {
+    background-color: #ccc !important;
+    cursor: not-allowed;
+}
+
+.search-button.active {
+    background-color: #3B5998 !important;
+    cursor: pointer;
+}
+
+.search-results-summary {
+    text-align: center;
+    margin-top: 0rem;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Media queries for responsiveness */
+@media (max-width: 1200px) {
+    .sections-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 
+  ==========================================================================
+  === PRIMARY MOBILE LAYOUT - Applies to screens smaller than 768px      ===
+  ==========================================================================
+*/
+@media (max-width: 768px) {
+    /* ---- GENERAL LAYOUT ---- */
+    .sections-grid {
+        grid-template-columns: 1fr;
+    }
+    .content-wrapper, .categories-container {
+        padding: 0 1rem;
+    }
+    .horizontal-section {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    /* ---- NAVIGATION ---- */
+    .nav-links-desktop {
+        display: none;
+    }
+    .hamburger-icon {
+        display: block;
+    }
+    
+    /* ULTIMATE NAVIGATION CENTERING FIX - MAXIMUM SPECIFICITY */
+    body .page-container .secondary-nav,
+    html body .page-container .secondary-nav,
+    .page-container .secondary-nav {
+        justify-content: center !important;
+        display: flex !important;
+        align-items: center !important;
+        text-align: center !important;
+    }
+    
+    /* ULTIMATE NAV LINKS CENTERING - MAXIMUM SPECIFICITY */
+    body .page-container .secondary-nav .nav-links,
+    html body .page-container .secondary-nav .nav-links,
+    .page-container .secondary-nav .nav-links {
+        flex-grow: 1 !important;
+        justify-content: center !important;
+        width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        text-align: center !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+    }
+    
+    /* FORCE CENTER EACH INDIVIDUAL LINK */
+    body .page-container .secondary-nav .nav-links .nav-link,
+    html body .page-container .secondary-nav .nav-links .nav-link,
+    .page-container .secondary-nav .nav-links .nav-link,
+    .page-container .secondary-nav .nav-links a {
+        flex: 1 !important;
+        text-align: center !important;
+        justify-content: center !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+
+    /* ---- CATEGORY GRIDS & CARDS ---- */
+    .categories-grid, 
+    .section.full-width-section .categories-grid, 
+    .subcategories-grid, 
+    .section.full-width-section .subcategories-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .category-card .category-icon {
+      font-size: 1.7rem;
+    }
+    
+    /* ---- SEARCH ---- */
+    .search-form-wrapper {
+        padding: 1rem;
+    }
+    
+    .search-row {
+        gap: 12px; /* Slightly smaller gap for mobile but still consistent */
+        margin-bottom: 0.75rem;
+    }
+    
+    /* Mobile-specific location row styling for better input width */
+    .location-row {
+        display: flex;
+        align-items: center;
+        gap: 12px; /* Match the gap of other search rows instead of 8px */
+    }
+    
+    .search-categories-input,
+    .dates-input {
+        height: 50px;
+        font-size: 1.1rem;
+        max-width: none; /* Ensure inputs can expand fully */
+        margin-left: 0; /* Remove any left margin */
+        padding: 0 15px; /* Add padding for mobile */
+        border: 2px solid #D3D3D3; /* Add gray border outline */
+        background-color: #F5F5DC; /* Maintain tan background */
+        color: #333;
+        outline: none;
+        border-radius: 8px; /* Add border radius */
+        flex: 1; /* Take available space */
+    }
+    
+    /* Mobile specific styling for dates input to match other inputs */
+    .search-categories-input,
+    .dates-input,
+    .search-form-wrapper .search-row .dates-input,
+    .location-search-container .search-form-wrapper .search-row .dates-input,
+    .dates-input-container .dates-input {
+        flex: 1 !important; /* Full width to match other inputs on mobile */
+        width: 100% !important;
+        max-width: none !important; /* Remove desktop width constraints on mobile */
+    }
+    
+    /* CRITICAL: Override the global dates-input-container styles that come later in the CSS */
+    .dates-input-container {
+        flex: 1 !important; /* Match search-categories-input behavior */
+        max-width: none !important; /* Remove any width constraints */
+        width: auto !important; /* Let it size naturally within flex container */
+        position: relative !important; /* Maintain dropdown positioning */
+    }
+    
+    /* Override the global .dates-input-container .dates-input rule */
+    .dates-input-container .dates-input {
+        flex: 1 !important; /* Override the global width: 100% */
+        width: 100% !important; /* Full width within container */
+        max-width: none !important; /* Remove desktop constraints */
+    }
+    
+    /* Location input with optimized width for mobile */
+    .location-search-input {
+        height: 50px;
+        font-size: 1.1rem;
+        padding: 0 15px;
+        border: 2px solid #D3D3D3;
+        background-color: #F5F5DC;
+        color: #333;
+        outline: none;
+        border-radius: 8px;
+        flex: 1;
+        min-width: 0; /* Allow input to shrink */
+        /* Remove max-width constraint since button is now minimal */
+    }
+
+    /* Mobile-specific location input container */
+    .location-input-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        flex: 1;
+        width: 100%;
+    }
+
+    .location-input-container .location-search-input {
+        flex: 1;
+        padding-right: 40px; /* Increased padding to prevent text overlap with icon */
+        border-radius: 8px;
+    }
+
+    /* Mobile current location button - Enhanced touch target */
+    .current-location-button {
+        position: absolute;
+        right: 6px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        color: #3B5998;
+        border: none;
+        padding: 6px; /* Add padding for larger touch target */
+        margin: 0;
+        width: 32px; /* Larger width for easier touch */
+        height: 32px; /* Larger height for easier touch */
+        min-width: 32px; /* Ensure minimum touch size */
+        min-height: 32px; /* Ensure minimum touch size */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: color 0.2s ease;
+        z-index: 10;
+        /* Enhanced touch interaction */
+        -webkit-tap-highlight-color: rgba(59, 89, 152, 0.1);
+        touch-action: manipulation;
+    }
+
+    .current-location-button:hover {
+        color: #2E4578;
+        background: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+    }
+
+    .current-location-button:active {
+        color: #2E4578;
+        background: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+    }
+
+    .current-location-button:focus {
+        color: #2E4578;
+        background: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+    }
+
+    .current-location-button:disabled {
+        color: #ccc;
+        cursor: not-allowed;
+        background: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+    }
+
+    .current-location-button svg {
+        width: 20px;
+        height: 20px;
+        pointer-events: none;
+    }
+    
+    /* See Map button mobile styling with proper colors */
+    .see-map-button {
+        color: #3B5998 !important;
+        font-size: 0.9rem !important;
+        font-weight: 500 !important;
+        padding: 0 !important;
+        background: none !important;
+        border: none !important;
+        box-shadow: none !important;
+        outline: none !important;
+        flex-shrink: 0;
+        width: 90px !important; /* Fixed width for mobile - slightly smaller */
+        min-width: 90px !important; /* Ensure minimum width */
+        white-space: nowrap; /* Prevent text wrapping */
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: color 0.2s ease;
+        justify-content: flex-start; /* Align content to the left within the fixed width */
+    }
+    
+    .search-categories-input::placeholder,
+    .dates-input::placeholder {
+        font-size: 1.1rem;
+    }
+    
+    .location-search-input::placeholder {
+        font-size: 1.1rem;
+        color: #999;
+    }
+    
+    .search-button {
+        height: 50px;
+        font-size: 1.1rem;
+        min-width: 250px;
+    }
+    
+    .clear-search-button {
+        width: 100%;
+    }
+    
+    .search-buttons-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    /* ---- CATEGORY DETAIL VIEW ---- */
+    .category-detail-header .section-title {
+      font-size: 1.5rem;
+    }
+    .category-description {
+      font-size: 0.95rem;
+    }
+    .events-section-title {
+      font-size: 1.2rem;
+    }
+    .category-detail-title {
+      text-align: center;
+    }
+    .category-detail-icon {
+      font-size: 28px;
+    }
+    
+    /* ---- MOBILE CATEGORY ACTION BUTTONS - More compact sizing ---- */
+    .category-actions {
+        gap: 10px;
+        margin-top: 12px;
+    }
+    
+    .category-action-button {
+        padding: 8px 12px !important;
+        font-size: 0.85rem !important;
+        min-height: 40px !important;
+        max-width: 100% !important;
+        flex: none !important;
+    }
+    
+    .action-icon {
+        font-size: 16px !important;
+        margin-right: 6px !important;
+    }
+    
+    /* Ensure button styles are maintained on mobile */
+      button.category-action-button.create-button,
+  button.category-action-button.talk-button,
+  button.category-action-button.back-button {
+    margin-bottom: 6px !important;
+    padding: 8px 12px !important;
+    font-size: 0.85rem !important;
+  }
+}
+
+/* 
+  ==========================================================================
+  === MOBILE LANDSCAPE OVERRIDE - MUST BE LAST TO OVERRIDE ALL OTHERS   ===
+  === This creates a 4x4 grid for all 16 categories in landscape mode    ===
+  ==========================================================================
+*/
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.past-event {
+  opacity: 0.8;
+  position: relative;
+  border-left: 4px solid #666 !important;
+}
+
+.past-event-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: #666;
+  color: #FFFFF0;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  z-index: 1;
+}
+
+/* Adjust position when both badges are present */
+.friends-attending .past-event-badge {
+  top: 40px;
+}
+
+/* Horizontal Events Container Layout */
+.horizontal-events-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.horizontal-section {
+  background-color: #FFFFF0;
+  border-radius: 10px;
+  padding: 0.8rem 1.5rem 1.2rem 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  width: 100%;
+}
+
+/* Horizontal section title - specific styling for Events sections */
+.horizontal-section .section-title {
+  color: #3B5998;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 0.5rem 0 1rem 0;
+  background: transparent;
+}
+
+.horizontal-event-grid {
+  display: flex;
+  overflow-x: auto;
+  gap: 1rem;
+  padding-bottom: 0.8rem;
+  scrollbar-width: thin;
+  scrollbar-color: #294C60 #f0f0f0;
+  min-height: 160px;
+}
+
+.horizontal-event-grid::-webkit-scrollbar {
+  height: 8px;
+}
+
+.horizontal-event-grid::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  border-radius: 4px;
+}
+
+.horizontal-event-grid::-webkit-scrollbar-thumb {
+  background-color: #294C60;
+  border-radius: 4px;
+}
+
+.horizontal-event-card {
+  min-width: 260px;
+  flex: 0 0 auto;
+}
+
+.horizontal-event-card .event-card {
+  padding: 1rem;
+  min-height: 110px;
+}
+
+/* Adjust empty state for horizontal layout to be more compact */
+.horizontal-section .empty-state,
+.horizontal-section .friends-empty-state {
+  min-height: 160px;
+  padding: 1.5rem;
+}
+
+.friends-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+  color: #666;
+  width: 100%;
+  min-height: 160px;
+  margin: 0 auto;
+}
+
+.friends-empty-state svg {
+  color: #55917F;
+  margin-bottom: 1rem;
+}
+
+/* Center the empty state when in horizontal layout */
+.horizontal-section .friends-empty-state {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Ensure event categories and horizontal sections have same width */
+.section.full-width-section,
+.horizontal-section {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* Make sure content wrapper applies consistent constraints to all children */
+.content-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+  box-sizing: border-box;
+}
+
+/* Full width section title - for category sections */
+.section.full-width-section .section-title {
+  color: #3B5998;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 0.5rem 0 1rem 0;
+  background: transparent;
+}
+
+/* Make sure all event sections have consistent sizing */
+.horizontal-event-card,
+.horizontal-section .empty-state {
+  width: 260px;
+}
+
+/* Friends events styling in horizontal layout */
+.friends-events-section {
+  background-color: #F5F9F8;
+  border: 1px solid #D6E9E5;
+}
+
+.friends-events-section .section-title {
+  color: #55917F !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 100% !important;
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Popular events styling in horizontal layout */
+.popular-events-section {
+  background-color: #fff9bd !important;
+}
+
+/* Category preferences toggle above Life Categories */
+.category-preferences-toggle {
+  background-color: #FFFFF0;
+  padding: 10px 16px;
+  border-radius: 8px;
+  margin: 0.75rem auto; /* Changed from "1.5rem auto -1.5rem auto" to match preferences-container spacing */
+  width: 280px; /* Changed from auto to match preferences-toggle width */
+  min-width: 280px; /* Changed from 250px to match preferences-toggle */
+  max-width: 280px; /* Changed from 300px to match preferences-toggle */
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: center;
+}
+
+/* Categories container to hold all category-related sections */
+.categories-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 0.75rem;
+  margin-bottom: 1rem;
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 15px;
+  box-sizing: border-box;
+}
+
+/* Spacer for toggle spacing consistency */
+.toggle-spacer {
+  height: 1rem;
+  width: 100%;
+}
+
+/* Specific spacer after the calendar navigation */
+.calendar-spacer {
+  height: 1rem;
+}
+
+/* Center the preferences container for the Hide Past Events toggle */
+.preferences-container {
+  display: flex;
+  justify-content: center;
+  margin: 0.75rem auto;
+  width: 100%;
+  max-width: 600px;
+}
+
+/* Style specific to the secondary nav and preferences container spacing */
+.secondary-nav + .toggle-spacer + .preferences-container {
+  margin-top: 0.5rem;
+}
+
+/* Section styling */
+.section.full-width-section {
+  margin-bottom: 0; /* Changed from 30px to 0 to match horizontal-section */
+  background-color: #FFFFF0 !important;
+  border-radius: 10px; /* Changed from 12px to 10px to match horizontal-section */
+  padding: 0.8rem 1.5rem 1.2rem 1.5rem; /* Changed from 15px 15px 20px 15px to match horizontal-section */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+/* Categories Grid Layout - ensure 4x4 grid with equal sizing */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin: 20px auto;
+  width: 100%;
+  max-width: 1050px;
+  box-sizing: border-box;
+}
+
+/* Category Card Styling - updated to match reference */
+.category-card {
+  background-color: #EAF4EB;
+  color: #294C60;
+  border-radius: 8px;
+  padding: 0.75rem 0.5rem;
+  text-align: center;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 110px;
+  width: 100%;
+  border: none;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* Style for the selected indicator emoji (copied from preferences) */
+.selected-indicator {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 1.2rem; /* Adjust size as needed */
+    line-height: 1;
+    z-index: 1; /* Ensure emoji is above other content */
+}
+
+/* Use more specific selector for hover and add !important */
+.categories-grid > .category-card:hover {
+  background-color: #D6E0D7 !important; /* Changed selector and added !important */
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Category Card selected state */
+.categories-grid > .category-card.selected {
+  background-color: #294C60 !important;
+  color: #FFFFF0 !important;
+  /* Remove transform and box-shadow to prevent staying lifted */
+  /* transform: translateY(-3px); */ 
+  /* box-shadow: 0 4px 8px rgba(0,0,0,0.15); */
+}
+
+/* Hover state for selected category cards */
+.categories-grid > .category-card.selected:hover {
+  background-color: #1e3a4a !important;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Explicitly set children color for selected main category */
+.categories-grid > .category-card.selected > .category-name,
+.categories-grid > .category-card.selected > .category-icon {
+  color: #FFFFF0 !important;
+}
+
+/* Category icon adjustments */
+.category-card .category-icon {
+  font-size: 1.8rem;
+  margin-bottom: 0.4rem;
+  flex-shrink: 0;
+}
+
+/* Category name styling */
+.category-name {
+  white-space: pre-wrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  line-height: 1.3;
+  font-size: 0.98rem;
+  font-weight: normal;
+  letter-spacing: 0.2px;
+  text-shadow: 0 0.5px 0 rgba(255,255,255,0.5);
+  margin-top: 0.1rem;
+}
+
+/* Special styling for long-text categories */
+.category-card.long-text .category-name {
+  font-size: 0.87rem;
+  line-height: 1.2;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  max-height: 60px;
+}
+
+.category-card.long-text .category-icon {
+  font-size: 1.6rem;
+  margin-bottom: 0.3rem;
+}
+
+/* Media queries specific to category cards */
+@media (max-width: 992px) {
+  .category-card {
+    height: 110px;
+  }
+  
+  .category-name {
+    font-size: 12px;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+  
+  .category-card.long-text .category-name {
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .section.full-width-section .categories-grid,
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  
+  .section.full-width-section .category-card {
+    height: 105px;
+  }
+  
+  .category-card .category-icon {
+    font-size: 1.7rem;
+  }
+  
+  .category-card .category-name {
+    font-size: 0.92rem;
+  }
+  
+  .section.full-width-section .category-card.long-text .category-name {
+    font-size: 0.82rem;
+  }
+  
+  .section.full-width-section .subcategories-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .search-button,
+  .clear-search-button {
+    width: 100%;
+  }
+
+  .categories-container {
+    padding: 0 1rem;
+  }
+
+  .content-wrapper {
+    padding: 0 1rem;
+  }
+}
+
+/* Subcategories Grid Layout */
+.subcategories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 20px auto;
+  width: 100%;
+  max-width: 1100px;
+  padding: 0 5px;
+  box-sizing: border-box;
+}
+
+/* Subcategory Card Styling */
+.subcategory-card {
+  background-color: #eaf4eb;
+  color: #294C60;
+  border-radius: 8px;
+  padding: 14px 10px;
+  text-align: center;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100px; /* Increased for consistency with main categories */
+  border: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Add default styling for icon/name within subcategory card */
+.subcategories-grid > .subcategory-card > .category-icon {
+  color: #294C60;
+  /* We might need explicit font-size etc. if icons also disappear */
+}
+
+.subcategories-grid > .subcategory-card > .category-name {
+  color: #294C60; /* Default icon/text color */
+  /* Copy essential styles from .category-name to ensure visibility */
+  white-space: pre-wrap;
+  overflow: visible; /* Changed from hidden just in case */
+  text-overflow: ellipsis;
+  max-width: 100%;
+  display: -webkit-box; 
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  line-height: 1.3;
+  font-size: 0.9rem; /* Slightly smaller for subcats perhaps */
+  font-weight: normal;
+}
+
+.subcategories-grid > .subcategory-card.selected {
+  background-color: #294C60; /* Changed to dark blue */
+  color: #FFFFF0; /* Added for contrast */
+}
+
+/* Hover state for selected subcategory cards */
+.subcategories-grid > .subcategory-card.selected:hover {
+  background-color: #1e3a4a !important;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Explicitly set children color for selected subcategory */
+.subcategories-grid > .subcategory-card.selected > .category-icon,
+.subcategories-grid > .subcategory-card.selected > .category-name {
+  color: #FFFFF0;
+}
+
+.subcategory-icon {
+  font-size: 24px;
+  margin-bottom: 6px;
+  line-height: 1;
+}
+
+.subcategory-content {
+  width: 100%;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* Adjustments for subcategories section in the layout */
+.subcategories-section {
+  background-color: #FFFFF0;
+  border-radius: 12px;
+  margin-top: 20px;
+  box-shadow: none;
+}
+
+/* Hide the old category and subcategory buttons */
+.category-buttons, .subcategory-buttons {
+  display: none;
+}
+
+/* Override any potential settings interfering with the grid */
+.category-buttons {
+  display: none !important;
+}
+
+/* Full-width-section specific styles to ensure proper container for grid */
+.section.full-width-section .categories-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 1050px;
+  gap: 1rem;
+}
+
+/* Fix height for consistency */
+.section.full-width-section .category-card {
+  background-color: #EAF4EB;
+  color: #294C60;
+  border-radius: 8px;
+  padding: 0.75rem 0.5rem;
+  height: 110px;
+  aspect-ratio: auto;
+}
+
+/* Fix subcategory grid as well */
+.section.full-width-section .subcategories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+/* Special styling for long-text categories */
+.category-card.long-text .category-name {
+  font-size: 0.87rem;
+  line-height: 1.2;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  max-height: 60px;
+}
+
+/* Media query for tablets - more specific selectors */
+@media (max-width: 992px) {
+  .section.full-width-section .categories-grid,
+  .categories-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .section.full-width-section .category-card {
+    height: 105px;
+  }
+  
+  .section.full-width-section .category-name {
+    font-size: 12px;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+  
+  .section.full-width-section .category-card.long-text .category-name {
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .section.full-width-section .categories-grid,
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  
+  .section.full-width-section .category-card {
+    height: 105px;
+  }
+  
+  .category-card .category-icon {
+    font-size: 1.7rem;
+  }
+  
+  .category-card .category-name {
+    font-size: 0.92rem;
+  }
+  
+  .section.full-width-section .category-card.long-text .category-name {
+    font-size: 0.82rem;
+  }
+  
+  .section.full-width-section .subcategories-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Category Detail Styling */
+.category-detail-header {
+  text-align: left;
+  margin-bottom: 20px;
+  padding: 0 10px;
+}
+
+.category-detail-title {
+  margin-bottom: 10px;
+  text-align: center; /* Center the title with emoji */
+}
+
+.category-detail-header .section-title {
+  margin: 0;
+  text-align: center; /* Center the combined emoji + text */
+  color: #294C60;
+  font-size: 1.5rem; /* Smaller font size on mobile */
+  display: grid !important;
+  place-items: center !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.category-description {
+  color: #555;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0 0 20px 0;
+  max-width: 800px;
+}
+
+.category-events-container {
+  margin-bottom: 25px;
+}
+
+/* Events section title within category sections */
+/* Aka this is the word "Events" that appears in the category event section */
+/* This is the category section with the "Create Event" and "Ask AI" buttons */
+.events-section-title {
+  color: #3B5998;
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin: -1.3rem auto 0 auto;
+  text-align: left;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  padding: 0rem 0 1rem 0;
+  background: transparent;
+}
+
+.category-events-grid.horizontal-event-grid {
+  display: flex;
+  overflow-x: auto;
+  gap: 15px;
+  padding-bottom: 15px;
+  min-height: 200px;
+}
+
+/* When there are no events, we want the empty state to be centered */
+.empty-events-grid {
+  justify-content: center;
+  align-items: center;
+}
+
+/* Empty state styling */
+.category-events-grid .empty-state {
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  height: 200px;
+  text-align: center;
+  padding: 20px;
+}
+
+.category-events-grid .empty-state svg {
+  margin-bottom: 15px;
+  color: #294C60;
+  opacity: 0.8;
+}
+
+.category-events-grid .empty-state p {
+  margin: 5px 0;
+  color: #666;
+}
+
+/* Category Action Buttons */
+.category-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 15px;
+  justify-content: center;
+}
+
+/* Events Action Buttons */
+.events-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 15px;
+  justify-content: center;
+}
+
+.category-action-button {
+  background-color: #FFFFF0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 200px;
+  max-width: 350px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.action-icon {
+  font-size: 18px;
+  margin-right: 8px;
+}
+
+.category-action-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Style for the FIRST button (Create Event - Blue) */
+button.category-action-button.create-button {
+  background-color: #f0f7ff !important;
+  border: 2px solid #90c0ff !important;
+  color: #333;
+  position: relative;
+  box-shadow: 0 2px 4px rgba(144, 192, 255, 0.2);
+}
+
+button.category-action-button.create-button:hover {
+  background-color: #e5f1ff !important;
+  border-color: #6090ff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(96, 144, 255, 0.25);
+}
+
+/* Style for the SECOND button (Ask AI - Red) using talk-button class */
+button.category-action-button.talk-button {
+  background-color: #fff0f0 !important; /* Red background */
+  border: 2px solid #ff9090 !important; /* Red border */
+  color: #333;
+  position: relative;
+  box-shadow: 0 2px 4px rgba(255, 144, 144, 0.2); /* Red shadow */
+  border-radius: 8px !important; /* Match border radius */
+}
+
+button.category-action-button.talk-button:hover {
+  background-color: #ffe5e5 !important; /* Red hover background */
+  border-color: #ff6060 !important; /* Red hover border */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(255, 96, 96, 0.25); /* Red hover shadow */
+  border-radius: 8px !important;
+}
+
+/* Style for the THIRD button (Back to Search - Green) using back-button class */
+button.category-action-button.back-button {
+  background-color: #f0fff0 !important; /* Green background */
+  border: 2px solid #90ff90 !important; /* Green border */
+  color: #333;
+  position: relative;
+  box-shadow: 0 2px 4px rgba(144, 255, 144, 0.2); /* Green shadow */
+  border-radius: 8px !important; /* Match border radius */
+}
+
+button.category-action-button.back-button:hover {
+  background-color: #e5ffe5 !important; /* Green hover background */
+  border-color: #60ff60 !important; /* Green hover border */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(96, 255, 96, 0.25); /* Green hover shadow */
+  border-radius: 8px !important;
+}
+
+@media (max-width: 992px) {
+  .category-actions {
+    flex-direction: column;
+  }
+  
+  .category-action-button {
+    max-width: 100%;
+  }
+  
+  /* Ensure button styles are maintained on smaller screens */
+  button.category-action-button.create-button,
+  button.category-action-button.talk-button,
+  button.category-action-button.back-button {
+    margin-bottom: 8px;
+  }
+}
+
+@media (max-width: 576px) {
+  .section.full-width-section .categories-grid,
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  
+  .section.full-width-section .category-card {
+    height: 115px;
+    padding: 0.6rem 0.4rem;
+  }
+  
+  .category-card .category-icon {
+    font-size: 1.4rem;
+    margin-bottom: 3px;
+  }
+  
+  .category-card.long-text .category-icon {
+    font-size: 1.4rem;
+    margin-bottom: 3px;
+  }
+  
+  .category-card .category-name {
+    font-size: 0.75rem;
+    line-height: 1.1;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    max-height: none;
+    word-break: keep-all; /* Changed from break-word to keep-all to prevent awkward breaks */
+    overflow-wrap: break-word; /* Added for better word wrapping */
+    hyphens: none; /* Changed from auto to none to prevent hyphenation */
+  }
+  
+  .category-card.long-text .category-name {
+    font-size: 0.75rem;
+    line-height: 1.1;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    max-height: none;
+    word-break: keep-all; /* Changed from break-word to keep-all to prevent awkward breaks */
+    overflow-wrap: break-word; /* Added for better word wrapping */
+    hyphens: none; /* Changed from auto to none to prevent hyphenation */
+  }
+}
+
+/* Added hover effect for subcategories */
+.subcategory-card:hover {
+  background-color: #D6E0D7;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.subcategories-grid > .subcategory-card.selected {
+  background-color: #294C60;
+  color: #FFFFF0;
+}
+
+/* Update hover rule to not apply when selected */
+.subcategories-grid > .category-card.all-card:hover:not(.selected) {
+  background-color: #D6E0D7;
+  transform: translateY(-3px); 
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Style for the "All" card ONLY for specific long parent category names */
+.subcategory-card.all-card.specific-long-parent .category-name {
+    font-size: 11.5px; /* Slightly smaller font */
+    line-height: 1.25; /* Adjust line height slightly */
+    -webkit-line-clamp: 4; /* Allow an extra line if needed */
+    line-clamp: 4;
+}
+
+/* Add styling for subcategory loading */
+.subcategories-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: #666;
+}
+
+.loading-spinner.small {
+  width: 30px;
+  height: 30px;
+  border-width: 3px;
+  margin-bottom: 10px;
+}
+
+/* Connection warning styling */
+.connection-warning {
+  background-color: #fff3cd;
+  color: #856404;
+  padding: 1rem;
+  margin: 1rem auto;
+  border-radius: 8px;
+  text-align: center;
+  width: 100%;
+  max-width: 900px;
+  border: 1px solid #ffeeba;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.connection-warning p {
+  margin: 0.5rem 0;
+}
+
+.connection-warning p:first-child {
+  font-weight: bold;
+}
+
+/* Error container styling */
+.error-container {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 2rem;
+  margin: 2rem auto;
+  border-radius: 8px;
+  text-align: center;
+  width: 100%;
+  max-width: 600px;
+  border: 1px solid #f5c6cb;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.error-container p {
+  margin: 1rem 0;
+}
+
+.search-buttons-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+    width: 100%;
+}
+
+.search-form:has(.clear-search-button) {
+    flex-direction: column;
+}
+
+@media (max-width: 768px) {
+    .search-buttons-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+}
+
+/* Main navigation hover states - use more specific selectors */
+.main-nav .nav-link:hover {
+  color: #D1D8E0 !important; /* Slightly darker than #FFFFF0 with !important */
+}
+
+.main-nav .logout-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2) !important; /* Keep semi-transparent background */
+  color: #FFFFF0 !important; /* Keep white text */
+  border-color: #535bf2 !important; /* Purple border on hover */
+}
+
+/* Secondary navigation hover states - much darker */
+.secondary-nav .nav-link:hover {
+  color: #2E4578 !important; /* Much darker than original */
+}
+
+/* Toggle label hover states */
+.toggle-label:hover {
+  cursor: pointer;
+}
+
+/* Toggle hover states - added at end to ensure they work */
+.category-preferences-toggle .toggle-label:hover .toggle-text,
+.preferences-toggle .toggle-label:hover .toggle-text {
+  color: #1a2f3d !important; /* Much darker hover color for toggles */
+}
+
+/* Hamburger Menu Styles */
+.hamburger-icon {
+    display: none;
+    background: none;
+    border: none;
+    color: #FFFFF0;
+    cursor: pointer;
+    padding: 0;
+}
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    max-width: 80%;
+    height: 100%;
+    background-color: #3B5998;
+    box-shadow: -2px 0 5px rgba(0,0,0,0.5);
+    transition: right 0.3s ease-in-out;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+.side-menu.open {
+    right: 0;
+}
+
+.side-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 1rem;
+}
+
+.side-menu-header .nav-brand {
+    font-size: 1.5rem;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: #FFFFF0;
+    cursor: pointer;
+}
+
+.side-menu-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+}
+
+.side-menu-links .nav-link {
+    font-size: 1.2rem;
+}
+
+.side-menu-links .logout-btn {
+    font-size: 1.2rem;
+    background: none;
+    border: none;
+    padding: 0;
+    text-align: left;
+}
+
+.side-menu-links .logout-btn:hover {
+    color: #535bf2 !important; /* True purple hover text color for side menu */
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+}
+
+/* 
+  ==========================================================================
+  RESPONSIVE STYLES - All overrides for smaller screens are below this point.
+  ==========================================================================
+*/
+
+/* --- Large Tablet / Small Desktop Breakpoint --- */
+@media (max-width: 1200px) {
+    .sections-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* --- Tablet Breakpoint --- */
+@media (max-width: 992px) {
+    .categories-grid, .section.full-width-section .categories-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .category-card, .section.full-width-section .category-card {
+      height: 105px;
+    }
+    .category-name, .section.full-width-section .category-name {
+      font-size: 12px;
+    }
+    .category-card.long-text .category-name, .section.full-width-section .category-card.long-text .category-name {
+      font-size: 0.82rem;
+    }
+    .category-actions {
+      flex-direction: column;
+    }
+    .category-action-button {
+      max-width: 100%;
+    }
+    .category-action-button {
+      margin-bottom: 8px;
+    }
+}
+
+/* Remove the duplicate 576px breakpoint section that was created */
+@media (max-width: 576px) {
+  .section.full-width-section .categories-grid,
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  
+  .section.full-width-section .category-card {
+    height: 115px;
+    padding: 0.6rem 0.4rem;
+  }
+  
+  .category-card .category-icon {
+    font-size: 1.4rem;
+    margin-bottom: 3px;
+  }
+  
+  .category-card.long-text .category-icon {
+    font-size: 1.4rem;
+    margin-bottom: 3px;
+  }
+  
+  .category-card .category-name {
+    font-size: 0.75rem;
+    line-height: 1.1;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    max-height: none;
+    word-break: keep-all; /* Changed from break-word to keep-all to prevent awkward breaks */
+    overflow-wrap: break-word; /* Added for better word wrapping */
+    hyphens: none; /* Changed from auto to none to prevent hyphenation */
+  }
+  
+  .category-card.long-text .category-name {
+    font-size: 0.75rem;
+    line-height: 1.1;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    max-height: none;
+    word-break: keep-all; /* Changed from break-word to keep-all to prevent awkward breaks */
+    overflow-wrap: break-word; /* Added for better word wrapping */
+    hyphens: none; /* Changed from auto to none to prevent hyphenation */
+  }
+}
+
+/* 
+  ==========================================================================
+  === FINAL LANDSCAPE OVERRIDE - HIGHEST PRIORITY                        ===
+  === This creates a 4x4 grid for all 16 categories in landscape mode    ===
+  ==========================================================================
+*/
+@media (max-width: 992px) and (orientation: landscape) {
+    /* Override ALL previous grid rules with maximum specificity */
+    .categories-grid, 
+    .section.full-width-section .categories-grid,
+    .section .categories-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) !important; /* Changed from repeat(4, 1fr) to auto-fit for dynamic columns */
+        grid-template-rows: auto !important; /* Changed from repeat(4, 1fr) to auto for dynamic height */
+        gap: 8px !important;
+        margin: 15px auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: auto !important; /* Changed from 400px to auto for dynamic height */
+    }
+    
+    /* Keep subcategories at 3 columns for landscape */
+    .subcategories-grid, 
+    .section.full-width-section .subcategories-grid,
+    .section .subcategories-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 8px !important;
+    }
+    
+    /* Larger card sizing for better visibility - closer to desktop */
+    .category-card, 
+    .section.full-width-section .category-card,
+    .section .category-card {
+        height: 95px !important;
+        padding: 0.5rem 0.3rem !important;
+        min-height: 95px !important;
+        max-height: 95px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    
+    /* Larger icon size - closer to desktop styling */
+    .category-card .category-icon,
+    .section.full-width-section .category-card .category-icon,
+    .section .category-card .category-icon {
+        font-size: 1.5rem !important;
+        margin-bottom: 0.2rem !important;
+        flex-shrink: 0 !important;
+    }
+    
+    /* Larger text for better readability - closer to desktop */
+    .category-card .category-name,
+    .section.full-width-section .category-card .category-name,
+    .section .category-card .category-name {
+        font-size: 0.75rem !important;
+        line-height: 1.1 !important;
+        -webkit-line-clamp: 3 !important;
+        line-clamp: 3 !important;
+        margin-top: 0.1rem !important;
+        text-align: center !important;
+        overflow: hidden !important;
+        display: -webkit-box !important;
+        -webkit-box-orient: vertical !important;
+    }
+    
+    /* Special handling for long text in landscape - still readable */
+    .category-card.long-text .category-name,
+    .section.full-width-section .category-card.long-text .category-name,
+    .section .category-card.long-text .category-name {
+        font-size: 0.68rem !important;
+        line-height: 1.05 !important;
+        -webkit-line-clamp: 4 !important;
+        line-clamp: 4 !important;
+        margin-top: 0.05rem !important;
+    }
+    
+    .category-card.long-text .category-icon,
+    .section.full-width-section .category-card.long-text .category-icon,
+    .section .category-card.long-text .category-icon {
+        font-size: 1.3rem !important;
+        margin-bottom: 0.1rem !important;
+    }
+    
+    /* Adjust container padding for landscape */
+    .content-wrapper, .categories-container {
+        padding: 0 0.5rem !important;
+    }
+    
+    /* Optimize section padding for landscape - DYNAMIC HEIGHT BASED ON CONTENT */
+    .section.full-width-section {
+        padding: 0.8rem 1.2rem 1.2rem 1.2rem !important; /* Changed to match horizontal-section style approach */
+        margin-bottom: 0px !important; /* Changed from 20px to 0 for consistency */
+        height: auto !important; /* Allow dynamic height */
+        min-height: auto !important; /* Remove fixed min-height */
+    }
+    
+    /* Dynamic height adjustment for Life Categories section based on number of displayed categories */
+    .section.full-width-section:first-of-type {
+        /* This targets the Life Categories section specifically */
+        height: auto !important;
+        min-height: auto !important;
+        max-height: none !important;
+    }
+    
+    /* Ensure the categories grid container adjusts to content */
+    .section.full-width-section .categories-grid {
+        height: auto !important;
+        min-height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+    
+    /* Ensure proper spacing between sections */
+    .horizontal-section {
+        margin-bottom: 15px !important;
+        padding: 0.8rem 1.2rem 1.2rem 1.2rem !important;
+    }
+    
+    /* Adjust preferences toggle for landscape */
+    .category-preferences-toggle {
+        margin: 0.75rem auto !important;
+        width: 280px !important; /* Changed from min-width: 220px to width: 280px */
+        min-width: 280px !important; /* Changed from 220px to 280px */
+        max-width: 280px !important; /* Added max-width for consistency */
+        padding: 10px 14px !important;
+    }
+    
+    .preferences-container {
+        margin: 0.75rem auto !important;
+    }
+    
+    .preferences-toggle {
+        width: 280px !important; /* Changed from min-width: 220px to width: 280px */
+        min-width: 280px !important; /* Changed from 220px to 280px */
+        max-width: 280px !important; /* Added max-width for consistency */
+        padding: 10px 14px !important;
+    }
+    
+    /* Category Action Buttons - Display horizontally like desktop in landscape */
+    .category-actions {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        gap: 15px !important;
+        margin-top: 15px !important;
+        justify-content: center !important;
+    }
+    
+    .category-action-button {
+        flex: 1 1 200px !important;
+        max-width: 350px !important;
+        margin-bottom: 0 !important;
+    }
+    
+    /* Ensure button styles are maintained in landscape */
+    button.category-action-button.create-button,
+    button.category-action-button.talk-button,
+    button.category-action-button.back-button {
+        margin-bottom: 0 !important;
+    }
+}
+
+/* 
+  ==========================================================================
+  === FINAL MOBILE NAVIGATION CENTERING FIX - ABSOLUTE LAST RULE        ===
+  === This MUST be the last rule in the file to override everything      ===
+  ==========================================================================
+*/
+@media screen and (max-width: 768px) and (orientation: portrait) {
+    /* ULTIMATE HOME PAGE NAVIGATION CENTERING - MAXIMUM SPECIFICITY */
+    .home-page .secondary-nav {
+        justify-content: center !important;
+        display: flex !important;
+        width: 100% !important;
+        align-items: center !important;
+    }
+    
+    .home-page .secondary-nav .nav-links {
+        justify-content: center !important;
+        width: 100% !important;
+        display: flex !important;
+        flex-grow: 1 !important;
+        margin: 0 auto !important;
+        text-align: center !important;
+        align-items: center !important;
+    }
+    
+    /* Individual link centering for home page */
+    .home-page .secondary-nav .nav-links a,
+    .home-page .secondary-nav .nav-links .nav-link {
+        flex: 1 1 auto !important;
+        text-align: center !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+    }
+}
+
+/* NUCLEAR OPTION - Force centering with attribute selectors for home page only */
+@media (max-width: 768px) {
+    .home-page [class*="secondary-nav"] {
+        justify-content: center !important;
+        display: flex !important;
+    }
+    
+    .home-page [class*="secondary-nav"] [class*="nav-links"] {
+        justify-content: center !important;
+        width: 100% !important;
+        display: flex !important;
+        flex-grow: 1 !important;
+        text-align: center !important;
+    }
+}
+
+.clear-search-button {
+    background-color: #f5f5f5;
+    color: #666;
+    height: 40px;
+    min-width: 120px;
+    margin: 1rem auto 0 auto;
+    margin-bottom: 1rem;
+    padding: 0 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 1rem;
+    display: block;
+    border-radius: 6px;
+    border: 1px solid #e0e0e0;
+}
+
+/* Location Search Clear Search Button */
+.clear-search-button:hover {
+    background-color: #e53e3e!important;
+    color: #ffffff!important;
+    border-color: #6366f1!important;
+}
+
+.search-categories-input,
+.location-search-input,
+.dates-input {
+    flex: 1;
+    width: 100%;
+    height: 50px;
+    font-size: 1.2rem;
+    max-width: none; /* Ensure inputs can expand fully */
+    margin-left: 0; /* Remove any left margin */
+    padding: 0 15px; /* Add padding for mobile */
+    border: 2px solid #D3D3D3; /* Add gray border outline */
+    background-color: #F5F5DC; /* Maintain tan background */
+    color: #333;
+    outline: none;
+    border-radius: 8px; /* Add border radius */
+}
+
+.see-map-button {
+    padding: 6px 10px;
+    font-size: 0.9rem;
+}
+
+.see-map-text {
+    font-size: 0.9rem;
+}
+
+.see-map-arrow {
+    font-size: 1rem;
+}
+
+.map-container {
+    height: 250px; /* Smaller height on mobile */
+}
+
+.geocoding-indicator {
+    font-size: 0.8rem;
+    padding: 0.4rem;
+}
+
+.location-found-indicator {
+    font-size: 0.8rem;
+    padding: 0.4rem;
+}
+
+.map-title {
+    color: #3B5998 !important;
+    font-size: 1.5rem; /* Match Life Categories font size */
+    font-weight: 700;
+    text-align: left !important; /* Left alignment to be above top left corner of map */
+    margin-bottom: 1.5rem; /* Desktop margin */
+    margin-top: 0;
+    letter-spacing: -0.02em;
+    display: block !important; /* Override flex display */
+    justify-content: flex-start !important; /* Override center justification */
+}
+
+/* Mobile responsive styles for see-map-button */
+@media (max-width: 768px) {
+    .see-map-button {
+        color: #3B5998 !important;
+        font-size: 0.9rem !important;
+        font-weight: 500 !important;
+        padding: 0 !important;
+        background: none !important;
+        border: none !important;
+        box-shadow: none !important;
+        outline: none !important;
+        flex-shrink: 0;
+        width: 90px !important; /* Fixed width for mobile - slightly smaller */
+        min-width: 90px !important; /* Ensure minimum width */
+        white-space: nowrap; /* Prevent text wrapping */
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: color 0.2s ease;
+        justify-content: flex-start; /* Align content to the left within the fixed width */
+    }
+
+    .see-map-button:hover {
+        color: #2E4578 !important;
+        background: none !important;
+        border: none !important;
+        box-shadow: none !important;
+        outline: none !important;
+    }
+
+    .see-map-button:focus {
+        color: #3B5998 !important;
+        background: none !important;
+        border: none !important;
+        box-shadow: none !important;
+        outline: none !important;
+    }
+
+    .see-map-button:active {
+        color: #2E4578 !important;
+        background: none !important;
+        border: none !important;
+        box-shadow: none !important;
+        outline: none !important;
+    }
+
+    .see-map-text {
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    .see-map-arrow {
+        flex-shrink: 0;
+        font-size: 1rem;
+    }
+}
+
+/* Input help text styling */
+.input-help {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: #6B7280;
+  font-style: italic;
+}
+
+/* Calendar dropdown styles */
+.calendar-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #FFFFF0;
+  border: 2px solid #E2E8F0;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  margin-top: 4px;
+  padding: 1rem;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.calendar-nav-btn {
+  background: transparent !important;
+  border: 0 !important;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #3B5998;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0 !important;
+  transition: none !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  -webkit-touch-callout: none !important;
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+}
+
+.calendar-nav-btn:hover {
+  color: #2E4578 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-color: transparent !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+}
+
+.calendar-nav-btn:active {
+  color: #2E4578 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-color: transparent !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  transform: none !important;
+}
+
+.calendar-nav-btn:focus {
+  color: #2E4578 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-color: transparent !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+}
+
+.calendar-nav-btn:focus-visible {
+  color: #2E4578 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-color: transparent !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+}
+
+.calendar-month-year {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #3B5998;
+  margin: 0;
+}
+
+.calendar-controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.calendar-control-btn {
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  color: #495057;
+  padding: 0.375rem 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: all 0.2s;
+  flex: 1;
+  min-width: 0;
+}
+
+.calendar-control-btn:hover {
+  background-color: #e9ecef;
+  border-color: #adb5bd;
+  color: white;
+}
+
+.calendar-control-btn.active {
+  background-color: #3B5998;
+  border-color: #3B5998;
+  color: white;
+}
+
+.calendar-set-btn {
+  background-color: #28a745;
+  border: 1px solid #28a745;
+  color: white;
+  padding: 0.375rem 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s;
+  flex: 0 0 auto;
+}
+
+.calendar-set-btn:hover:not(:disabled) {
+  background-color: #218838;
+  border-color: #1e7e34;
+}
+
+.calendar-set-btn:disabled {
+  background-color: #6c757d;
+  border-color: #6c757d;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.calendar-clear-btn {
+  background-color: #294c60;
+  border: 1px solid #294c60;
+  color: white;
+  padding: 0.375rem 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s;
+  flex: 1;
+}
+
+.calendar-clear-btn:hover {
+  background-color: #1e3a4a !important;
+  border-color: #1e3a4a !important;
+}
+
+.calendar-grid {
+  width: 100%;
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  margin-bottom: 0.5rem;
+}
+
+.calendar-weekday {
+  text-align: center;
+  font-weight: 600;
+  color: #221F1F;
+  padding: 0.5rem 0;
+  font-size: 0.875rem;
+}
+
+/* Show full weekday names by default */
+.calendar-weekday .weekday-full {
+  display: inline;
+}
+
+.calendar-weekday .weekday-short {
+  display: none;
+}
+
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+}
+
+.calendar-day {
+  min-height: 32px;
+  border: 1px solid #E2E8F0;
+  background: #EAF4EB;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #221F1F;
+}
+
+.calendar-day:hover:not(:disabled) {
+  background-color: #f8f9fa;
+  border-color: #3B5998;
+}
+
+.calendar-day.other-month {
+  color: #ccc;
+  background-color: #f8f9fa;
+  cursor: not-allowed;
+}
+
+.calendar-day.today {
+  background-color: #e3f2fd;
+  border-color: #2196f3;
+  font-weight: 600;
+}
+
+.calendar-day.selected {
+  background-color: #3B5998;
+  border-color: #3B5998;
+  color: white;
+  font-weight: 600;
+}
+
+.calendar-day.in-range {
+  background-color: #e8f4f8;
+  border-color: #3B5998;
+}
+
+.calendar-day.selected.in-range {
+  background-color: #3B5998;
+  color: white;
+}
+
+/* Make dates input clickable */
+.dates-input {
+  cursor: pointer !important;
+}
+
+.dates-input:hover {
+  border-color: #3B5998 !important;
+}
+
+/* Calendar icon styling */
+.search-row:has(.dates-input) .calendar-icon {
+  color: #3B5998;
+  transition: color 0.2s;
+}
+
+.search-row:has(.dates-input:hover) .calendar-icon {
+  color: #2E4578;
+}
+
+/* Position the search row containing dates input relatively for dropdown positioning */
+.search-row:has(.dates-input) {
+  position: relative;
+}
+
+/* Dates input container for proper dropdown positioning */
+.dates-input-container {
+  position: relative;
+  flex: 1;
+}
+
+.dates-input-container .dates-input {
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .calendar-controls {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .calendar-control-btn {
+    flex: none;
+    width: 100%;
+  }
+  
+  .calendar-clear-btn {
+    width: 100%;
+  }
+  
+  .calendar-set-btn {
+    width: 100%;
+  }
+  
+  .calendar-dropdown {
+    padding: 0.75rem;
+    left: -1rem;
+    right: -1rem;
+  }
+  
+  .calendar-day {
+    min-height: 28px;
+    font-size: 0.8rem;
+  }
+  
+  .calendar-weekday {
+    font-size: 0.8rem;
+    padding: 0.25rem 0;
+  }
+}
+
+/* Position calendar dropdown below input field on vertical mobile screens */
+@media (max-width: 640px) and (orientation: portrait) {
+  .location-search-container {
+    position: relative;
+  }
+  
+  .search-form-wrapper {
+    position: static;
+  }
+  
+  .dates-input-container {
+    position: static;
+  }
+  
+  .calendar-dropdown {
+    position: absolute !important;
+    top: 70px !important; /* Position below the dates input field */
+    /* This transform centers the calendar dropdown*/
+    transform: translateX(-6%) !important;
+    width: 90vw !important;
+    max-width: 350px !important;
+    z-index: 1001 !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  /* Show abbreviated day names on vertical mobile devices */
+  .calendar-weekday .weekday-full {
+    display: none !important;
+  }
+  
+  .calendar-weekday .weekday-short {
+    display: inline !important;
+  }
+  
+  /* Make dates input text smaller on vertical mobile for long date ranges. Especially dates from one year to a different year.*/
+  .dates-input,
+  .search-form-wrapper .search-row .dates-input,
+  .location-search-container .search-form-wrapper .search-row .dates-input,
+  .dates-input-container .dates-input {
+    font-size: 0.95rem !important;
+  }
+}
+
+/* Category Search Styles */
+.category-searching-indicator {
+  background-color: #E8F4FD;
+  border: 1px solid #BEE3F8;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 8px 0;
+  animation: slideDown 0.3s ease-out;
+}
+
+.category-searching-indicator span {
+  color: #2B6CB0;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.category-search-found-indicator {
+  background-color: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 8px 0;
+  animation: slideDown 0.3s ease-out;
+}
+
+.category-search-found-indicator span {
+  color: #16A34A;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.category-search-results {
+  background-color: #FFFFF0;
+  border: 2px solid #3B5998; /* Changed from #00B488 to #3B5998 */
+  border-radius: 12px;
+  padding: 20px;
+  margin: 12px 0;
+  animation: slideDown 0.3s ease-out;
+}
+
+.category-search-result-text {
+  margin-bottom: 16px;
+}
+
+.category-search-result-text p {
+  margin: 0;
+  color: #333;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.category-search-bubbles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.category-search-bubble {
+  background-color: #EAF4EB; /* Changed to light green */
+  color: #294C60; /* Changed to dark blue text */
+  border: none;
+  border-radius: 25px;
+  padding: 12px 20px;
+  display: flex;
+  align-items: flex-start; /* Changed from center to flex-start for better multi-line text alignment */
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(234, 244, 235, 0.2);
+  min-height: 44px; /* Add minimum height for consistency */
+  max-width: 300px; /* Add maximum width to prevent overly wide bubbles */
+}
+
+.category-search-bubble:hover {
+  background-color: #D6E0D7 !important; /* Updated to use the correct mint green hover color */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(214, 224, 215, 0.3);
+}
+
+/* Selected state for search bubbles */
+.category-search-bubble.selected {
+  background-color: #294C60; /* Dark blue when selected */
+  color: #FFFFF0; /* Light text for contrast */
+}
+
+.category-search-bubble.selected:hover {
+  background-color: #1e3a4a; /* Darker blue on hover when selected */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(30, 58, 74, 0.3);
+}
+
+.category-search-bubble .category-icon {
+  font-size: 16px;
+  flex-shrink: 0; /* Prevent icon from shrinking */
+  margin-top: 2px; /* Add small top margin to align with first line of text */
+}
+
+.category-search-bubble .category-name {
+  white-space: normal; /* Changed from nowrap to normal to allow wrapping */
+  word-wrap: break-word; /* Allow long words to break */
+  overflow-wrap: break-word; /* Modern property for word breaking */
+  line-height: 1.3; /* Improve line spacing for wrapped text */
+  text-align: center; /* Center the text within the bubble */
+  hyphens: auto; /* Allow hyphenation for better text flow */
+}
+
+.clear-category-search-button {
+  background-color: #f7fafc;
+  border: 1px solid #e2e8f0;
+  color: #4a5568;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  display: block; /* Changed from default */
+  margin: 0 auto; /* Center the button */
+  width: fit-content; /* Only take up necessary width */
+}
+
+.clear-category-search-button:hover {
+  background-color: #e53e3e!important;
+  border-color: #6366f1!important;
+  color: #ffffff!important;
+}
+
+.category-no-results {
+  background-color: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 8px 0;
+  animation: slideDown 0.3s ease-out;
+}
+
+.category-no-results span {
+  color: #e53e3e;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.location-error {
+  background-color: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 8px 0;
+  animation: slideDown 0.3s ease-out;
+}
+
+.location-error span {
+  color: #16A34A;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Mobile responsiveness for category search */
+@media (max-width: 768px) {
+  .category-search-bubbles {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .category-search-bubble {
+    width: 100%;
+    justify-content: center;
+    padding: 14px 20px;
+    font-size: 15px;
+    max-width: none; /* Remove max-width constraint on mobile */
+    min-height: 50px; /* Slightly taller on mobile for better touch targets */
+  }
+  
+  .category-search-bubble .category-name {
+    line-height: 1.4; /* Slightly more line height on mobile for better readability */
+  }
+  
+  .category-search-result-text p {
+    font-size: 15px;
+    text-align: center;
+  }
+  
+  .category-search-results {
+    padding: 16px;
+  }
+  
+  /* 🚨 ULTIMATE NUCLEAR OVERRIDE 🚨 */
+  /* Force both input rows to have identical layouts */
+  
+  /* Step 1: Make both search rows behave exactly the same */
+  .search-row {
+      display: flex !important;
+      align-items: center !important;
+      gap: 12px !important;
+      margin-bottom: 0.75rem !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+  }
+  
+  /* Step 2: Make all icons the same size */
+  .calendar-icon,
+  .search-icon {
+      flex-shrink: 0 !important;
+      width: 20px !important;
+      height: 20px !important;
+      min-width: 20px !important;
+  }
+  
+     /* Step 3: Force both input areas to take identical space */
+   /* Only the container should get flex: 1, not the direct input */
+   .dates-input-container {
+       flex: 1 !important;
+       width: 0 !important; /* Force flex to calculate width */
+       min-width: 0 !important;
+       max-width: none !important;
+       margin: 0 !important;
+       padding: 0 !important;
+       box-sizing: border-box !important;
+   }
+   
+   /* Force search categories input to match dates container exact space */
+   .search-categories-input {
+       /* Use calc to give exact same space as flex: 1 after icon space */
+       flex: none !important;
+       width: calc(100% - 32px) !important; /* Total width minus icon (20px) minus gap (12px) */
+       min-width: 0 !important;
+       max-width: none !important;
+       margin: 0 !important;
+       padding: 0 15px !important;
+       box-sizing: border-box !important;
+   }
+  
+     /* Step 4: Make both actual input elements identical */
+   .dates-input,
+   .search-categories-input,
+   .search-form-wrapper .search-row .dates-input,
+   .location-search-container .search-form-wrapper .search-row .dates-input,
+   .dates-input-container .dates-input {
+       /* Reset everything */
+       flex: none !important;
+       width: 100% !important;
+       min-width: 0 !important;
+       max-width: none !important;
+       margin: 0 !important;
+       padding: 0 15px !important;
+       box-sizing: border-box !important;
+       
+       /* Visual properties */
+       height: 50px !important;
+       font-size: 1.1rem !important;
+       border: 2px solid #D3D3D3 !important;
+       background-color: #F5F5DC !important; /* Tan background */
+       border-radius: 8px !important;
+       outline: none !important;
+       color: #333 !important;
+       
+       /* Remove any transforms or other weird properties */
+       transform: none !important;
+       position: relative !important;
+   }
+  
+  /* Step 5: Ensure container positioning doesn't interfere */
+  .dates-input-container {
+      position: relative !important;
+      display: block !important; /* Not flex */
+  }
+  
+  /* 🚨 FINAL OVERRIDE: Combat the global CSS rule on line 2602 that comes after this media query 🚨 */
+  /* This is the most specific override possible - MUST be last in mobile media query */
+  .search-form-wrapper .search-row .search-categories-input,
+  .location-search-container .search-form-wrapper .search-row .search-categories-input {
+      flex: none !important; /* Override global flex: 1 */
+      width: calc(100% - 32px) !important; /* Override global width: 100% */
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 0 15px !important;
+      box-sizing: border-box !important;
+      height: 50px !important;
+      font-size: 1.1rem !important;
+      border: 2px solid #D3D3D3 !important;
+      background-color: #F5F5DC !important; /* Tan background */
+      border-radius: 8px !important;
+      outline: none !important;
+      color: #333 !important;
+  }
+}
+
+/* Multi-year date range font size adjustment for vertical mobile devices */
+@media screen and (max-width: 768px) and (orientation: portrait) {
+  .dates-input.multi-year-range,
+  .search-form-wrapper .search-row .dates-input.multi-year-range,
+  .location-search-container .search-form-wrapper .search-row .dates-input.multi-year-range,
+  .dates-input-container .dates-input.multi-year-range {
+    font-size: 0.9rem !important; /* Smaller font size for multi-year ranges */
+  }
+}
+
+/* Event Search Active Indicator */
+.event-search-active {
+  background-color: #EBF8FF;
+  border: 1px solid #BEE3F8;
+  color: #2B6CB0;
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-align: center;
+  margin: 8px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.event-search-active-text {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.clear-event-search-button {
+  background-color: #f7fafc;
+  border: 1px solid #e2e8f0;
+  color: #4a5568;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  display: block;
+  margin: 0 auto;
+  width: fit-content;
+}
+
+.clear-event-search-button:hover {
+  background-color: #e53e3e!important;
+  border-color: #6366f1!important;
+  color: #ffffff!important;
+}

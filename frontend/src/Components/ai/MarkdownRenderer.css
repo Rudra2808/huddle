@@ -1,0 +1,181 @@
+/* Core markdown content styling */
+.markdown-content {
+  width: 100%;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+/* CLEAN BOLD TEXT STYLING - For model's **text** format */
+.markdown-content strong {
+  font-weight: 700;
+  color: #294c60;
+  letter-spacing: 0.02em;
+}
+
+/* Enhanced styling for bold titles in lists */
+.markdown-content li strong {
+  color: #294c60;
+  font-weight: 700;
+  font-size: 1.02em;
+  display: inline;
+  margin-right: 0;
+  padding-right: 0;
+}
+
+/* CLEAN LIST STYLING - For model's * and numbered lists */
+.markdown-content ul,
+.markdown-content ol {
+  margin: 1.5em 0;
+  padding-left: 2em;
+}
+
+.markdown-content li {
+  margin-bottom: 0.75rem;
+  position: relative;
+  line-height: 1.6;
+  list-style-type: inherit; /* Preserve default list markers */
+}
+
+/* Enhanced bullet point styling */
+.markdown-content ul > li::marker {
+  color: #294c60;
+  font-weight: bold;
+}
+
+.markdown-content ol > li::marker {
+  color: #294c60;
+  font-weight: bold;
+}
+
+/* Proper nested list styling */
+.markdown-content li ul,
+.markdown-content li ol {
+  margin: 0.5em 0;
+  padding-left: 1.5em;
+}
+
+.markdown-content li ul li {
+  margin-bottom: 0.5rem;
+  font-size: 0.98em;
+}
+
+/* CLEAN HEADING STYLING */
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4,
+.markdown-content h5,
+.markdown-content h6 {
+  margin-top: 1.5em;
+  margin-bottom: 0.75em;
+  font-weight: 600;
+  color: #1a365d;
+}
+
+.markdown-content h1 { font-size: 1.8em; }
+.markdown-content h2 { 
+  font-size: 1.5em; 
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 0.25rem;
+}
+.markdown-content h3 { font-size: 1.3em; }
+.markdown-content h4 { font-size: 1.2em; }
+.markdown-content h5 { font-size: 1.1em; }
+.markdown-content h6 { font-size: 1.0em; }
+
+/* CLEAN PARAGRAPH STYLING */
+.markdown-content p {
+  margin: 1.2em 0;
+  line-height: 1.7;
+  max-width: 100%;
+  hyphens: auto;
+  text-align: left;
+}
+
+.markdown-content p + p {
+  margin-top: 1.5em;
+}
+
+/* CLEAN CODE STYLING - For model's ```code``` blocks */
+.markdown-content pre {
+  margin: 1.5em 0;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.markdown-content code:not([class*="hljs"]):not([class*="language-"]) {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  background-color: #f1f3f4;
+  padding: 0.2em 0.4em;
+  border-radius: 3px;
+  font-size: 0.9em;
+  color: #d73a49;
+  font-weight: 600;
+}
+
+/* CLEAN LINK STYLING */
+.markdown-content a {
+  color: #0066cc;
+  text-decoration: none;
+}
+
+.markdown-content a:hover {
+  text-decoration: underline;
+}
+
+/* CLEAN TABLE STYLING */
+.markdown-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1em 0;
+}
+
+.markdown-content table th,
+.markdown-content table td {
+  border: 1px solid #ddd;
+  padding: 0.5em;
+  text-align: left;
+}
+
+.markdown-content table th {
+  background-color: #f2f2f2;
+  font-weight: 600;
+}
+
+/* BLOCKQUOTE AND OTHER ELEMENTS */
+.markdown-content blockquote {
+  margin: 1em 0;
+  padding: 0.5em 1em;
+  border-left: 4px solid #ddd;
+  background-color: #f8f8f8;
+  font-style: italic;
+}
+
+.markdown-content img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1em auto;
+}
+
+.markdown-content hr {
+  margin: 1.5em 0;
+  border: 0;
+  border-top: 1px solid #ddd;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+  .markdown-content {
+    font-size: 0.95em;
+  }
+  
+  .markdown-content ul,
+  .markdown-content ol {
+    padding-left: 1.5em;
+  }
+  
+  .markdown-content h1 { font-size: 1.6em; }
+  .markdown-content h2 { font-size: 1.4em; }
+  .markdown-content h3 { font-size: 1.2em; }
+} 
